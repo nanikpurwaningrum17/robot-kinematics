@@ -1,0 +1,24 @@
+import math
+
+import pytest
+
+from diffdrive.kinematics import forward, integrate_pose
+
+
+def test_maju_lurus():
+    v, omega = forward(1.0, 1.0, 0.5)
+    assert v == pytest.approx(1.0)
+    assert omega == pytest.approx(0.0)
+
+
+def test_putar_di_tempat():
+    v, omega = forward(-1.0, 1.0, 0.5)
+    assert v == pytest.approx(0.0)
+    assert omega == pytest.approx(4.0)
+
+
+def test_integrasi_seperempat_lingkaran():
+    x, y, theta = integrate_pose(0, 0, 0, 1, math.pi / 2, 1)
+    assert x == pytest.approx(math.sqrt(0.5))
+    assert y == pytest.approx(math.sqrt(0.5))
+    assert theta == pytest.approx(math.pi / 2)
