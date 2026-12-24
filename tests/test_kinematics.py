@@ -33,3 +33,21 @@ def test_inverse_kebalikan_forward():
 
     assert v == pytest.approx(0.4)
     assert w == pytest.approx(0.8)
+
+
+def test_saturate_mempertahankan_arah_belok():
+    from diffdrive.kinematics import saturate
+
+    left, right = saturate(4.0, 2.0, 2.0)
+
+    assert left == pytest.approx(2.0)
+    assert right == pytest.approx(1.0)
+
+
+def test_saturate_tidak_mengubah_kecepatan_di_bawah_batas():
+    from diffdrive.kinematics import saturate
+
+    left, right = saturate(1.0, -1.0, 2.0)
+
+    assert left == pytest.approx(1.0)
+    assert right == pytest.approx(-1.0)
