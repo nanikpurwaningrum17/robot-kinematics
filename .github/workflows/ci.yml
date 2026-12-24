@@ -22,4 +22,4 @@ jobs:
       - name: Lint (ruff)
         run: ruff check .
       - name: Unit test (pytest)
-        run: pytest -v
+        run: PYTHONPATH=. pytest -v
